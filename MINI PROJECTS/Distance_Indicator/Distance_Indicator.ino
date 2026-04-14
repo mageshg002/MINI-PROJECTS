@@ -1,0 +1,25 @@
+#include <Servo.h>
+#include <NewPing.h>
+
+const int ServoPin = 6;
+const int TriggerPin = 2;
+const int EchoPin = 3;
+
+
+NewPing sonar (TriggerPin, EchoPin, 30);
+Servo servo;
+
+void setup() {
+  Serial.begin(9600);
+  servo.attach(ServoPin);
+}
+
+void loop() {
+  int cm = sonar.ping_cm();
+  Serial.println(cm);
+
+  int angle = map(cm, 1, 30, 155, );
+  servo.write(angle);
+
+  delay(50);
+}
